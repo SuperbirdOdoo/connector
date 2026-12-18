@@ -127,7 +127,7 @@ class TestLookup(TransactionComponentRegistryCase):
             _collection = "foobar"
             _usage = "speaker"
             # support list
-            _apply_on = ["res.partner"]  # noqa: RUF012
+            _apply_on = ("res.partner",)
 
         class Bar(Component):
             _name = "bar"

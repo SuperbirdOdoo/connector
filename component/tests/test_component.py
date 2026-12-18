@@ -35,13 +35,13 @@ class TestComponent(TransactionComponentRegistryCase):
             _name = "component1"
             _collection = "collection.base"
             _usage = "for.test"
-            _apply_on = ["res.partner"]  # noqa: RUF012
+            _apply_on = ("res.partner",)
 
         class Component2(Component):
             _name = "component2"
             _collection = "collection.base"
             _usage = "for.test"
-            _apply_on = ["res.users"]  # noqa: RUF012
+            _apply_on = ("res.users",)
 
         # build the components and register them in our
         # test component registry
@@ -196,7 +196,7 @@ class TestComponent(TransactionComponentRegistryCase):
             _name = "component3"
             _collection = "collection.base"
             _usage = "for.test"
-            _apply_on = ["res.partner"]  # noqa: RUF012
+            _apply_on = ("res.partner",)
 
         Component3._build_component(self.comp_registry)
 
@@ -370,7 +370,7 @@ class TestComponent(TransactionComponentRegistryCase):
             _name = "foo"
             _collection = "collection.base"
             _usage = "speaker"
-            _apply_on = ["res.partner"]  # noqa: RUF012
+            _apply_on = ("res.partner",)
 
             @classmethod
             def _component_match(cls, work, **kw):
@@ -380,7 +380,7 @@ class TestComponent(TransactionComponentRegistryCase):
             _name = "bar"
             _collection = "collection.base"
             _usage = "speaker"
-            _apply_on = ["res.partner"]  # noqa: RUF012
+            _apply_on = ("res.partner",)
 
         self._build_components(Foo, Bar)
 
